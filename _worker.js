@@ -56,22 +56,35 @@ export default {
           });
         }
 
-        const filename =
-          file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
-
+        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
+        const filename = safeFilename(filePath.split("/").pop() || "download");
+        const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
+        const contentType = getContentType(filename);
+        
         return new Response(githubResponse.body, {
+          status: 200,
           headers: {
-            "Content-Type":
-              githubResponse.headers.get("Content-Type") ||
-              "application/octet-stream",
-            "Content-Disposition": `attachment; filename="${filename}"`,
-            "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "private, no-store"
-          }
-        });
+            "Content-Type": contentType,
+            "Content-Disposition": `${mode}; filename="${filename}"`,
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff"
+          });
+
       } catch (error) {
         return new Response(`Worker Error: ${error.message}`, { status: 502 });
       }
+    }
+
+    function getContentType(filename) {
+      const extension = filename.split(".").pop()?.toLowerCase();
+      const types = {
+        txt: "text/plain; charset=utf-8",
+        json: "application/json; charset=utf-8",
+        csv: "text/csv; charset=utf-8",
+        xml: "application/xml; charset=utf-8",
+        pdf: "application/pdf"
+      };
+      return types[extension] || "application/octet-stream";
     }
 
     // ==========================================
