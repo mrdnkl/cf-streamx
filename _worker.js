@@ -35,7 +35,7 @@ export default {
     // PRIVATE GITHUB FILE DOWNLOAD
     // Example: /download?file=exports/report.csv
     // ==========================================
-    if (url.pathname === "/live") {
+    if (url.pathname === "/download") {
       if (!env.GH_TOKEN || !env.GH_OWNER || !env.GH_REPO || !env.GH_REF) {
         return new Response("Download configuration is incomplete.", { status: 500 });
       }
@@ -56,17 +56,17 @@ export default {
           });
         }
         
-        const filename = safeFilename(filePath.split("/").pop() || "download");
+        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
         
         return new Response(githubResponse.body, {
           status: 200,
           headers: {
-            "Content-Type": contentType,
+            "Content-Type": contentType, 
             "Content-Disposition": `${mode}; filename="${filename}"`,
-            "Cache-Control": "private, no-store",
-            "X-Content-Type-Options": "nosniff"
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "private, no-store"
           }
         });
 
