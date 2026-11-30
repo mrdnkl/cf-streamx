@@ -33,14 +33,14 @@ export default {
 
     // ==========================================
     // PRIVATE GITHUB FILE DOWNLOAD
-    // Example: /live?_get=exports/report.csv
+    // Example: /download?file=exports/report.csv
     // ==========================================
     if (url.pathname === "/live") {
       if (!env.GH_TOKEN || !env.GH_OWNER || !env.GH_REPO || !env.GH_REF) {
         return new Response("Download configuration is incomplete.", { status: 500 });
       }
 
-      const file = url.searchParams.get("_get");
+      const file = url.searchParams.get("file");
       const allowedFiles = getAllowedDownloadPaths(env);
 
       if (!file || !allowedFiles.includes(file)) {
