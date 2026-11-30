@@ -67,7 +67,8 @@ export default {
             "Content-Disposition": `${mode}; filename="${filename}"`,
             "Cache-Control": "private, no-store",
             "X-Content-Type-Options": "nosniff"
-          });
+          }
+        });
 
       } catch (error) {
         return new Response(`Worker Error: ${error.message}`, { status: 502 });
