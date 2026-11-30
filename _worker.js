@@ -40,23 +40,22 @@ export default {
         return new Response("Download configuration is incomplete.", { status: 500 });
       }
 
-      const _get = url.searchParams.get("_get");
+      const file = url.searchParams.get("_get");
       const allowedFiles = getAllowedDownloadPaths(env);
 
-      if (!_get || !allowedFiles.includes(_get)) {
+      if (!file || !allowedFiles.includes(file)) {
         return new Response("File not found.", { status: 404 });
       }
 
       try {
-        const githubResponse = await fetchPrivateGitHubFile(_get, env);
+        const githubResponse = await fetchPrivateGitHubFile(file, env);
 
         if (!githubResponse.ok) {
           return new Response("Unable to get file.", {
             status: githubResponse.status === 404 ? 404 : 502
           });
         }
-
-        const filename = _get.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "live";
+        
         const filename = safeFilename(filePath.split("/").pop() || "live");
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
