@@ -56,7 +56,7 @@ export default {
           });
         }
         
-        const filename = safeFilename(filePath.split("/").pop() || "live");
+        const filename = safeFilename(filePath.split("/").pop() || "download");
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
         
