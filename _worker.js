@@ -40,24 +40,24 @@ export default {
         return new Response("Download configuration is incomplete.", { status: 500 });
       }
 
-      const file = url.searchParams.get("_get");
+      const _get = url.searchParams.get("_get");
       const allowedFiles = getAllowedDownloadPaths(env);
 
-      if (!file || !allowedFiles.includes(file)) {
+      if (!_get || !allowedFiles.includes(_get)) {
         return new Response("File not found.", { status: 404 });
       }
 
       try {
-        const githubResponse = await fetchPrivateGitHubFile(file, env);
+        const githubResponse = await fetchPrivateGitHubFile(_get, env);
 
         if (!githubResponse.ok) {
-          return new Response("Unable to download file.", {
+          return new Response("Unable to get file.", {
             status: githubResponse.status === 404 ? 404 : 502
           });
         }
 
-        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
-        const filename = safeFilename(filePath.split("/").pop() || "download");
+        const filename = _get.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "live";
+        const filename = safeFilename(filePath.split("/").pop() || "live");
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
         
