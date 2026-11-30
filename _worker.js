@@ -342,11 +342,11 @@ async function getOrFetchProviderM3U(provider, env) {
 
   if (
     isGitHubUrl(provider.url) &&
-    env.GITHUB_TOKEN &&
-    env.GITHUB_TOKEN.trim() !== ""
+    env.GH_TOKEN &&
+    env.GH_TOKEN.trim() !== ""
   ) {
     requestHeaders["Authorization"] =
-      `Bearer ${env.GITHUB_TOKEN.trim()}`;
+      `Bearer ${env.GH_TOKEN.trim()}`;
   }
 
   const response = await fetch(provider.url, {
