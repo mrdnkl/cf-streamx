@@ -56,8 +56,8 @@ export default {
           });
         }
 
-        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "live";
-        const filename = safeFilename(filePath.split("/").pop() || "live");
+        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
+        const filename = safeFilename(filePath.split("/").pop() || "download");
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
         
