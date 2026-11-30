@@ -33,14 +33,14 @@ export default {
 
     // ==========================================
     // PRIVATE GITHUB FILE DOWNLOAD
-    // Example: /download?file=exports/report.csv
+    // Example: /live?_get=exports/report.csv
     // ==========================================
-    if (url.pathname === "/download") {
+    if (url.pathname === "/live") {
       if (!env.GH_TOKEN || !env.GH_OWNER || !env.GH_REPO || !env.GH_REF) {
         return new Response("Download configuration is incomplete.", { status: 500 });
       }
 
-      const file = url.searchParams.get("file");
+      const file = url.searchParams.get("_get");
       const allowedFiles = getAllowedDownloadPaths(env);
 
       if (!file || !allowedFiles.includes(file)) {
@@ -56,8 +56,8 @@ export default {
           });
         }
 
-        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "download";
-        const filename = safeFilename(filePath.split("/").pop() || "download");
+        const filename = file.split("/").pop()?.replace(/["\\\r\n]/g, "_") || "live";
+        const filename = safeFilename(filePath.split("/").pop() || "live");
         const mode = url.searchParams.get("mode") === "view" ? "inline" : "attachment";
         const contentType = getContentType(filename);
         
